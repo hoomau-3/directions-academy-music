@@ -243,3 +243,6 @@ footer a,.crumbs a{display:inline-block;padding:12px 6px;margin:-12px -6px}
 .stagecards .q{font-style:italic;font-size:1.15rem;margin:.3em 0 .6em}
 .stagecards .btn{font-size:1rem;padding:9px 16px}
 .feelinfo{margin:10px 0}
+
+/* compact album list on phones (28 Nov 2026) */
+@media(max-width:639px){.albums{gap:10px;margin:18px 0}.album{padding:10px 12px;gap:12px;border-width:1.5px;border-radius:12px}.album .tile{flex:0 0 64px;width:64px;height:64px;border-radius:8px}.album strong{font-size:1.2rem;margin-bottom:.1em}.album span{font-size:.95rem;line-height:1.35}.album .go{display:none}}
