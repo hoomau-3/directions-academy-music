@@ -1,3 +1,5 @@
 /essays https://help.directions-academy.com/essays/ 301
 /essays/* https://help.directions-academy.com/essays/:splat 301
 /downloads/guides/* https://help.directions-academy.com/downloads/guides/:splat 301
+/sing /sing-it-forward/ 301
+/sing/ /sing-it-forward/ 301
