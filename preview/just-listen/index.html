@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Just Listen | AiNa Lyfe</title><meta content="Press play and enjoy all the AiNa Lyfe songs. No reading required." name="description"/>
+<meta content="noindex" name="robots"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/assets/style.css" rel="stylesheet"/><style>
+.jl{padding-bottom:210px}
+.jl h1,.jl .lead{text-align:center}
+.jl .lead{margin:0 0 18px}
+.big{display:flex;gap:12px;justify-content:center;margin:0 0 26px}
+.big button{font:inherit;font-weight:700;font-size:1.25rem;min-height:60px;padding:10px 30px;border-radius:999px;border:2px solid var(--gold);cursor:pointer;display:flex;align-items:center;gap:10px;background:none;color:var(--gold)}
+.big .p{background:var(--gold);color:var(--ink)}
+.albs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.alb{font:inherit;background:none;border:0;padding:0;color:var(--cream);cursor:pointer;text-align:center;align-self:start}
+.alb img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:3px solid transparent}
+.alb.on img,.alb:hover img{border-color:var(--gold)}
+.alb strong{display:block;font-size:1rem;line-height:1.25;margin:.45em 0 0}
+.alb.on strong{color:var(--gold)}
+.tl{list-style:none;margin:0;padding:0}
+.tl button{font:inherit;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--cream);padding:13px 8px;cursor:pointer;min-height:48px}
+.tl button:hover{color:var(--gold)}
+.tl .on{color:var(--gold);font-weight:700;background:rgba(240,196,108,.1)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#1b0f0b;border-top:2px solid var(--gold);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar[hidden]{display:none}
+.barin{max-width:760px;margin:0 auto}
+.now{display:flex;align-items:center;gap:12px}
+.now img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.now div{flex:1;min-width:0}
+.now b{display:block;color:var(--gold);line-height:1.25}
+.now a{font-size:.95rem;display:inline-block;padding:4px 0}
+.seek{display:flex;align-items:center;gap:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.seek input{flex:1;min-width:0;accent-color:var(--gold);height:28px}
+.ctl3{display:flex;justify-content:center;gap:22px}
+.ctl3 button{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer;display:grid;place-items:center;padding:0}
+.ctl3 .p{background:var(--gold);color:var(--ink)}
+.jl button:focus-visible,.bar button:focus-visible,.bar input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{text-align:center;min-height:1.6em;margin:.2em 0;font-size:.95rem}
+@media(max-width:560px){.albs{grid-template-columns:repeat(3,1fr);gap:12px}.alb:last-child{grid-column:2}.alb strong{font-size:.9rem}.big button{padding:10px 24px}}
+</style></head><body>
+<header class="top"><a aria-label="AiNa Lyfe home" class="brand" href="/"><img alt="" class="mono sm" height="44" src="/favicon.svg" width="44"/><span>AiNa Lyfe</span></a></header>
+<main class="jl"><h1>Just Listen</h1><p class="lead">Press Play, or tap an album.</p>
+<div class="big"><button class="p" id="all" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Play</button><button id="shuf" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/></svg>Shuffle</button></div>
+<div class="albs"><button class="alb" type="button" data-a="0"><img alt="" src="/assets/covers/awakenings.jpg" width="400" height="400"/><strong>Awakenings</strong></button><button class="alb" type="button" data-a="1"><img alt="" src="/assets/covers/because-of-you.jpg" width="400" height="400"/><strong>Because of You</strong></button><button class="alb" type="button" data-a="2"><img alt="" src="/assets/covers/stages-not-ages.jpg" width="400" height="400"/><strong>Stages Not Ages</strong></button><button class="alb" type="button" data-a="3"><img alt="" src="/assets/covers/becoming.jpg" width="400" height="400"/><strong>Becoming</strong></button><button class="alb" type="button" data-a="4"><img alt="" src="/assets/covers/parenting-by-design.jpg" width="400" height="400"/><strong>Parenting by Design</strong></button><button class="alb" type="button" data-a="5"><img alt="" src="/assets/covers/listen-to-your-heart.jpg" width="400" height="400"/><strong>Listen To Your Heart</strong></button><button class="alb" type="button" data-a="6"><img alt="" src="/assets/covers/leave-a-little-light-behind.jpg" width="400" height="400"/><strong>Leave a Little Light Behind</strong></button></div>
+<p class="msg" id="msg" role="status"></p>
+<section id="list" hidden><h2 id="ln"></h2><ol class="tl" id="tl"></ol></section>
+<noscript><p>This page needs JavaScript. You can still hear every song from its <a href="/">album page</a>.</p></noscript>
+</main>
+<div class="bar" id="bar" hidden><div class="barin"><div class="now"><img alt="" id="ci" src="/favicon.svg"/><div><b id="ti"></b><a id="ab" href="/" target="_blank" rel="noopener">About this song</a></div></div>
+<div class="seek"><span id="t0">0:00</span><input aria-label="Move through the song" id="sk" max="1000" min="0" type="range" value="0"/><span id="t1">0:00</span></div>
+<div class="ctl3"><button aria-label="Previous song" id="pv" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button aria-label="Pause" class="p" id="pp" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button aria-label="Next song" id="nx" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div></div></div>
+<audio id="au" preload="auto"></audio><script defer src="/assets/listen.js"></script></body></html>
