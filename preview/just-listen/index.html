@@ -4,7 +4,7 @@
 <meta content="noindex" name="robots"/>
 <link href="/favicon.ico" rel="icon" sizes="48x48"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="/assets/style.css" rel="stylesheet"/><style>
-.jl{padding-bottom:210px}
+.jl{padding-bottom:230px}
 .jl h1,.jl .lead{text-align:center}
 .jl .lead{margin:0 0 18px}
 .big{display:flex;gap:12px;justify-content:center;margin:0 0 26px}
@@ -34,18 +34,31 @@
 .ctl3 button{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer;display:grid;place-items:center;padding:0}
 .ctl3 .p{background:var(--gold);color:var(--ink)}
 .jl button:focus-visible,.bar button:focus-visible,.bar input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big button.on,.sa.on{background:var(--gold);color:var(--ink)}
+.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:-10px auto 22px;color:var(--gold);font-weight:700}
+.sh[hidden],.info[hidden],.sa[hidden]{display:none}
+.sh button,.sa,.info button,.now .ib{font:inherit;cursor:pointer;color:var(--gold);background:none}
+.sh button,.sa,.info button{border:2px solid var(--gold);border-radius:999px;font-weight:700;min-height:48px;padding:8px 20px}
+.lh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:1.6em 0 .7em}.lh h2{margin:0}
+.sa{display:flex;align-items:center;gap:8px}
+.now .ib{border:0;padding:8px 0;min-height:44px;font-size:1rem;text-decoration:underline;text-underline-offset:3px}
+.info{border-bottom:1px solid var(--line);margin:0 0 10px;padding:4px 0 12px}
+.info b{color:var(--gold);font-size:1.15rem}.info p{margin:.3em 0 .6em}
+.info div{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.info a{padding:10px 0}
+.info small{display:block;font-size:.9rem;margin-top:4px}
 .msg{text-align:center;min-height:1.6em;margin:.2em 0;font-size:.95rem}
 @media(max-width:560px){.albs{grid-template-columns:repeat(3,1fr);gap:12px}.alb:last-child{grid-column:2}.alb strong{font-size:.9rem}.big button{padding:10px 24px}}
 </style></head><body>
 <header class="top"><a aria-label="AiNa Lyfe home" class="brand" href="/"><img alt="" class="mono sm" height="44" src="/favicon.svg" width="44"/><span>AiNa Lyfe</span></a></header>
 <main class="jl"><h1>Just Listen</h1><p class="lead">Press Play, or tap an album.</p>
 <div class="big"><button class="p" id="all" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Play</button><button id="shuf" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/></svg>Shuffle</button></div>
+<div class="sh" id="sh" role="status" hidden><span id="shn"></span><button id="sho" type="button">Turn off</button></div>
 <div class="albs"><button class="alb" type="button" data-a="0"><img alt="" src="/assets/covers/awakenings.jpg" width="400" height="400"/><strong>Awakenings</strong></button><button class="alb" type="button" data-a="1"><img alt="" src="/assets/covers/because-of-you.jpg" width="400" height="400"/><strong>Because of You</strong></button><button class="alb" type="button" data-a="2"><img alt="" src="/assets/covers/stages-not-ages.jpg" width="400" height="400"/><strong>Stages Not Ages</strong></button><button class="alb" type="button" data-a="3"><img alt="" src="/assets/covers/becoming.jpg" width="400" height="400"/><strong>Becoming</strong></button><button class="alb" type="button" data-a="4"><img alt="" src="/assets/covers/parenting-by-design.jpg" width="400" height="400"/><strong>Parenting by Design</strong></button><button class="alb" type="button" data-a="5"><img alt="" src="/assets/covers/listen-to-your-heart.jpg" width="400" height="400"/><strong>Listen To Your Heart</strong></button><button class="alb" type="button" data-a="6"><img alt="" src="/assets/covers/leave-a-little-light-behind.jpg" width="400" height="400"/><strong>Leave a Little Light Behind</strong></button></div>
 <p class="msg" id="msg" role="status"></p>
-<section id="list" hidden><h2 id="ln"></h2><ol class="tl" id="tl"></ol></section>
+<section id="list" hidden><div class="lh"><h2 id="ln"></h2><button class="sa" id="sa" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/></svg>Shuffle this album</button></div><ol class="tl" id="tl"></ol></section>
 <noscript><p>This page needs JavaScript. You can still hear every song from its <a href="/">album page</a>.</p></noscript>
 </main>
-<div class="bar" id="bar" hidden><div class="barin"><div class="now"><img alt="" id="ci" src="/favicon.svg"/><div><b id="ti"></b><a id="ab" href="/" target="_blank" rel="noopener">About this song</a></div></div>
+<div class="bar" id="bar" hidden><div class="barin"><div class="info" id="info" hidden><b id="it"></b><p id="ih"></p><div><button id="ic" type="button">Close</button><a id="ab" href="/">Read the whole story</a></div><small>The story opens on its own page and the music stops there. Your song will be waiting when you come back.</small></div><div class="now"><img alt="" id="ci" src="/favicon.svg"/><div><b id="ti"></b><button class="ib" id="ib" type="button" aria-expanded="false" aria-controls="info">About this song</button></div></div>
 <div class="seek"><span id="t0">0:00</span><input aria-label="Move through the song" id="sk" max="1000" min="0" type="range" value="0"/><span id="t1">0:00</span></div>
 <div class="ctl3"><button aria-label="Previous song" id="pv" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button aria-label="Pause" class="p" id="pp" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button aria-label="Next song" id="nx" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div></div></div>
 <audio id="au" preload="auto"></audio><script defer src="/assets/listen.js"></script></body></html>
