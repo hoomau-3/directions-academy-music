@@ -32,7 +32,8 @@ function from(n){mode=null;q=order();pos=n;fails=0;$('msg').textContent='';sign(
 /* choosing a song keeps shuffle on when that song belongs to the mix */
 function pick(n){if(mode===null||scope().indexOf(n)<0)return from(n);q=[n].concat(mix(scope().filter(function(x){return x!==n;})));pos=0;fails=0;$('msg').textContent='';load();}
 function step(d){if(mode!==null&&d>0&&pos===q.length-1){var l=q[pos];q=mix(scope());if(q[0]===l)q.push(q.shift());pos=0;return load();}pos=(pos+d+q.length)%q.length;load();}
-$('all').onclick=function(){from(0);};
+var came=false;
+$('all').onclick=function(){if(came){came=false;go();}else from(0);};
 $('shuf').onclick=function(){shuffle('all');};
 $('sho').onclick=function(){var n=q[pos];mode=null;q=order();pos=n;sign();show(T[n].a);};
 function info(o){$('info').hidden=!o;$('ib').setAttribute('aria-expanded',o);}
@@ -44,7 +45,7 @@ function back(){if(au.currentTime>4)au.currentTime=0;else step(-1);}
 $('pv').onclick=back;
 $('pp').onclick=function(){if(au.paused)go();else au.pause();};
 function face(){var p=au.paused;$('pp').setAttribute('aria-label',p?'Play':'Pause');$('pp').querySelector('path').setAttribute('d',p?PL:PA);}
-au.addEventListener('play',face);au.addEventListener('pause',face);
+au.addEventListener('play',function(){came=false;});au.addEventListener('play',face);au.addEventListener('pause',face);
 au.addEventListener('playing',function(){fails=0;$('msg').textContent='';});
 au.addEventListener('ended',function(){step(1);});
 au.addEventListener('error',function(){if(!q.length)return;if(++fails<3){step(1);}else{$('msg').textContent='The music is not loading. Please check your connection and try again.';face();}});
@@ -52,7 +53,10 @@ au.addEventListener('timeupdate',function(){$('t0').textContent=fmt(au.currentTi
 $('sk').addEventListener('input',function(){drag=true;});
 $('sk').addEventListener('change',function(){if(au.duration)au.currentTime=au.duration*this.value/1000;drag=false;});
 au.addEventListener('loadedmetadata',function(){if(seekTo){au.currentTime=seekTo;seekTo=0;}});
+/* a song page's Just listen button brings that song along, as #album/song */
+var h=-1;T.forEach(function(t,i){if(location.hash==='#'+A[t.a].s+'/'+t.s)h=i;});
+if(h>=0&&history.replaceState)history.replaceState(null,'',location.pathname);
 /* coming back from a song's story: the same song waits where it stopped */
-try{var z=JSON.parse(sessionStorage.getItem('jl')||'null');if(z&&z.q&&z.q.length&&T[z.q[z.p]]){q=z.q;pos=z.p;mode=z.m;sign();load(true);seekTo=z.t||0;face();$('msg').textContent='Your song is waiting. Tap the gold play button to go on.';}}catch(e){}
+try{var z=JSON.parse(sessionStorage.getItem('jl')||'null');if(h>=0&&!(z&&z.q&&z.q[z.p]===h)){q=order();pos=h;came=true;sign();load(true);face();$('msg').textContent='Tap Play to start '+T[h].n+'.';}else if(z&&z.q&&z.q.length&&T[z.q[z.p]]){q=z.q;pos=z.p;mode=z.m;sign();load(true);seekTo=z.t||0;face();$('msg').textContent='Your song is waiting. Tap the gold play button to go on.';}}catch(e){}
 if('mediaSession' in navigator){[['play',go],['pause',function(){au.pause();}],['nexttrack',function(){step(1);}],['previoustrack',back]].forEach(function(x){try{navigator.mediaSession.setActionHandler(x[0],x[1]);}catch(e){}});}
 })();
